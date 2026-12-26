@@ -33,6 +33,8 @@
     const p = productos.get(id);
     const puesto = Object.assign(document.createElement("span"), { className: "puesto" });
     const b = Object.assign(document.createElement("button"), { type: "button", className: "producto" });
+    const nuevo = Object.assign(document.createElement("span"), { className: "sello", textContent: "New" });
+    puesto.append(nuevo);
     b.append(puesto,
       Object.assign(document.createElement("span"), { className: "etiqueta", textContent: p.precio }),
       Object.assign(document.createElement("span"), { className: "nombre", textContent: p.nombre }));
@@ -40,7 +42,7 @@
     const li = document.createElement("li");
     li.append(b);
     repisa.append(li);
-    return { boton, puesto, i, foto: `img/productos/${id}.webp`, forma: FORMAS[id] || { grosor: .12, borde: .35, medio: [0, 0, 300], giro: 1, retraso: 0 } };
+    return { boton, puesto, nuevo, i, foto: `img/productos/${id}.webp`, forma: FORMAS[id] || { grosor: .12, borde: .35, medio: [0, 0, 300], giro: 1, retraso: 0 } };
   });
   /* En la repisa van de izquierda a derecha, como estaban en la pila, para no cruzarse */
   paquetes.map((p) => [parseFloat(getComputedStyle(p.boton).left), p.puesto.closest("li")]).sort((a, b) => a[0] - b[0]).forEach(([, li]) => repisa.append(li));
@@ -213,6 +215,9 @@
       p.ini = { x: (s.x + s.w / 2 - W / 2) * k, y: (H / 2 - s.y - alto / 2) * k, z, w: s.w * k, r: -parseFloat(getComputedStyle(p.boton).rotate) * Math.PI / 180 || 0 };
       const w = Math.min(e.w * .86, (e.h - 12) / p.asp);
       p.fin = { x: e.x + e.w / 2 - W / 2, y: H / 2 - (e.y + e.h) + w * p.asp / 2, z: 0, w };
+      /* El sello va en la esquina superior derecha del empaque ya parado */
+      p.nuevo.style.left = `${e.w / 2 + w / 2}px`;
+      p.nuevo.style.top = `${e.h - w * p.asp}px`;
     }
   }
 
@@ -289,6 +294,7 @@
     texto.inert = sale > .6;
     llegada.style.opacity = entra;
     llegada.inert = entra < .6;
+    llegada.classList.toggle("lista", avance > .84);
   }
 
   /* ---------- Bucle: solo corre con la portada a la vista ---------- */
