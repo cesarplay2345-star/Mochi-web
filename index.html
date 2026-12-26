@@ -1,10 +1,101 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-VE">
 <head>
   <meta charset="UTF-8">
-  <title>Web en construcción</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mochi Express | Ramen, snacks y bebidas de Corea en Venezuela</title>
+  <meta name="description" content="Catálogo de Mochi Express: ramen, tteokbokki, bebidas y snacks coreanos. Tienda online en Lechería y Barcelona, Anzoátegui, con envíos a toda Venezuela.">
+  <meta name="theme-color" content="#CC4461">
+  <meta property="og:title" content="Mochi Express">
+  <meta property="og:description" content="Ramen, tteokbokki, bebidas y snacks coreanos, con envíos a toda Venezuela.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://cesarplay2345-star.github.io/Mochi-web/img/logo.jpg">
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <h1>Sitio provisional funcionando</h1>
+  <a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+  <header class="portada">
+    <div class="barra">
+      <a class="marca" href="./" aria-label="Mochi Express, inicio"><img src="img/logo.webp" alt="Mochi Express" width="614" height="340"></a>
+      <nav aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#envios">Envíos y pagos</a>
+        <a href="#pedir">Pedir</a>
+      </nav>
+    </div>
+    <div class="portada-cuerpo">
+      <div class="portada-texto">
+        <h1>Tus favoritos de Corea, en un solo lugar</h1>
+        <p>Ramen, tteokbokki, bebidas y snacks, con envíos a toda Venezuela.</p>
+        <a class="boton" href="#catalogo">Ver el catálogo</a>
+      </div>
+      <div class="pila" id="pila"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="nuevos" aria-labelledby="t-nuevos">
+      <h2 id="t-nuevos">Recién llegados</h2>
+      <ul id="nuevos"></ul>
+    </section>
+
+    <div id="catalogo" class="catalogo">
+      <div class="filtros">
+        <nav class="pestanas" id="pestanas" aria-label="Categorías"></nav>
+        <div class="buscar">
+          <label for="q">Buscar</label>
+          <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+        </div>
+      </div>
+      <p class="solo-lector" id="estado" role="status"></p>
+      <div id="estantes"><noscript><p class="vacio">Activa JavaScript para ver los productos, o escríbenos por <a href="https://wa.me/message/SGRS4MCVWDGGF1">WhatsApp</a>.</p></noscript></div>
+      <div class="vacio" id="vacio" hidden>
+        <p>No tenemos nada con ese nombre en el catálogo.</p>
+        <button class="boton" type="button" id="limpiar">Ver todo</button>
+      </div>
+    </div>
+
+    <section class="info" id="envios" aria-labelledby="t-envios">
+      <h2 id="t-envios">Envíos y pagos</h2>
+      <dl>
+        <div><dt>¿Dónde están ubicados?</dt><dd>Por ahora somos una tienda online, ubicada en Barcelona y Lechería, estado Anzoátegui.</dd></div>
+        <div><dt>¿Hacen envíos?</dt><dd>Sí, hacemos envíos nacionales por la agencia de tu preferencia.</dd></div>
+        <div><dt>¿A qué tasa reciben los pagos?</dt><dd>Todos nuestros precios son a la tasa de cambio oficial del BCV.</dd></div>
+      </dl>
+    </section>
+
+    <section class="pedir" id="pedir" aria-labelledby="t-pedir">
+      <img src="img/logo.webp" alt="" width="614" height="340" loading="lazy">
+      <h2 id="t-pedir">¿Listo para hacer tu pedido?</h2>
+      <p>Dinos qué productos quieres y a qué ciudad van.</p>
+      <div class="acciones">
+        <a class="boton" href="https://wa.me/message/SGRS4MCVWDGGF1" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg>Escribir por WhatsApp</a>
+        <a class="boton claro" href="https://www.instagram.com/mochi_express/" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM176,20H80A60.07,60.07,0,0,0,20,80v96a60.07,60.07,0,0,0,60,60h96a60.07,60.07,0,0,0,60-60V80A60.07,60.07,0,0,0,176,20Zm36,156a36,36,0,0,1-36,36H80a36,36,0,0,1-36-36V80A36,36,0,0,1,80,44h96a36,36,0,0,1,36,36ZM196,76a16,16,0,1,1-16-16A16,16,0,0,1,196,76Z"/></svg>Ver Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mochi Express. Lechería, Anzoátegui, Venezuela.</p>
+    <p>El soju se vende solo a mayores de 18 años.</p>
+  </footer>
+
+  <dialog id="ficha" aria-labelledby="f-nombre">
+    <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar ficha"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>
+    <div class="f-foto"><img id="f-foto" alt=""></div>
+    <div class="f-datos">
+      <p id="f-marca"></p>
+      <h2 id="f-nombre"></h2>
+      <p class="f-precio"><strong id="f-precio"></strong> <span id="f-unidad"></span></p>
+      <p id="f-nota"></p>
+      <a class="boton" id="f-pedir" href="https://wa.me/message/SGRS4MCVWDGGF1" target="_blank" rel="noopener"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M187.3,159.06A36.09,36.09,0,0,1,152,188a84.09,84.09,0,0,1-84-84A36.09,36.09,0,0,1,96.94,68.7,12,12,0,0,1,110,75.1l11.48,23a12,12,0,0,1-.75,12l-8.52,12.78a44.56,44.56,0,0,0,20.91,20.91l12.78-8.52a12,12,0,0,1,12-.75l23,11.48A12,12,0,0,1,187.3,159.06ZM236,128A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></svg><span id="f-accion">Pedir por WhatsApp</span></a>
+    </div>
+  </dialog>
+
+  <script src="js/productos.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
