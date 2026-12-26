@@ -17,7 +17,9 @@
 <body>
   <a class="saltar" href="#catalogo">Ir al catálogo</a>
 
-  <header class="portada">
+  <header class="portada" id="portada">
+    <div class="fija" id="fija">
+    <canvas class="lienzo" id="lienzo" aria-hidden="true"></canvas>
     <div class="barra">
       <a class="marca" href="./" aria-label="Mochi Express, inicio"><img src="img/logo.webp" alt="Mochi Express" width="614" height="340"></a>
       <nav aria-label="Principal">
@@ -27,12 +29,17 @@
       </nav>
     </div>
     <div class="portada-cuerpo">
-      <div class="portada-texto">
+      <div class="portada-texto" id="portada-texto">
         <h1>Tus favoritos de Corea, en un solo lugar</h1>
         <p>Ramen, tteokbokki, bebidas y snacks, con envíos a toda Venezuela.</p>
         <a class="boton" href="#catalogo">Ver el catálogo</a>
       </div>
       <div class="pila" id="pila"></div>
+    </div>
+    <div class="llegada" id="llegada">
+      <p class="llegada-titulo">Elige tus favoritos</p>
+      <ul class="estante" id="repisa"></ul>
+    </div>
     </div>
   </header>
 
@@ -97,5 +104,6 @@
 
   <script src="js/productos.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/portada3d.js"></script>
 </body>
 </html>

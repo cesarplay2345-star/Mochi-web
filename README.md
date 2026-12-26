@@ -15,3 +15,7 @@ Abre `index.html` en el navegador.
 ## Licencias
 
 Las fuentes Bagel Fat One y Figtree usan la licencia SIL Open Font License (ver `fonts/`). Los iconos son de Phosphor Icons (MIT).
+
+## Portada 3D
+
+`js/portada3d.js` convierte las fotos de la portada en empaques con volumen que se mueven al bajar. Si el navegador no tiene WebGL2, si la persona pidió menos movimiento o si abres el archivo sin servidor, se ve la portada normal. Para probarla en tu computadora: `python3 -m http.server` y abre `http://localhost:8000`.
