@@ -10,6 +10,10 @@
   agotado:  true para marcarlo como agotado
   nota:     opcional, un aviso corto en la ficha
 */
+
+/* Número que recibe los pedidos: código de país y número, sin + ni espacios */
+window.WHATSAPP = "584129740018";
+
 window.CATALOGO = [
   {
     id: "ramen",
@@ -56,7 +60,7 @@ window.CATALOGO = [
     nombre: "Snacks",
     texto: "Crujientes, dulces, salados y adictivos.",
     productos: [
-      { id: "choco-pie", nombre: "Choco Pie", marca: "Orion", precio: "$2.50" },
+      { id: "choco-pie", nombre: "Choco Pie", marca: "Orion", precio: "$2.50", unidad: "por caja de 12" },
       { id: "pepero-crunchy", nombre: "Pepero Crunchy", marca: "Lotte", precio: "$6" },
       { id: "pepero-white-cookie", nombre: "Pepero White Cookie", marca: "Lotte", precio: "$12" },
       { id: "alga-marina", nombre: "Snack de alga marina", marca: "Bibigo", precio: "$3", unidad: "por unidad" },

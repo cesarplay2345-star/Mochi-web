@@ -6,6 +6,8 @@
   const foto = (p) => `img/productos/${p.id}.webp`;
   const limpio = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
+  const whatsapp = (texto) => `https://wa.me/${window.WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
   function crear(tag, props = {}, ...hijos) {
     const el = Object.assign(document.createElement(tag), props);
     el.append(...hijos);
@@ -24,6 +26,8 @@
     b.addEventListener("click", () => abrir(p));
     return b;
   }
+
+  $("pedir-general").href = whatsapp("Hola, Mochi Express. Quiero hacer un pedido.");
 
   /* Portada */
   ["shin-ramyun", "leche-banana", "buldak-original", "buldak-carbonara"].forEach((id) => {
@@ -114,6 +118,9 @@
     $("f-unidad").textContent = p.unidad || "";
     $("f-nota").textContent = [p.agotado && "Agotado por ahora.", p.nota].filter(Boolean).join(" ");
     $("f-accion").textContent = p.agotado ? "Preguntar cuándo llega" : "Pedir por WhatsApp";
+    $("f-pedir").href = whatsapp(p.agotado
+      ? `Hola, Mochi Express. ¿Cuándo vuelve a llegar ${p.nombre}?`
+      : `Hola, Mochi Express. Quiero pedir ${p.nombre} (${[p.precio, p.unidad].filter(Boolean).join(" ")}).`);
     if (!ficha.open) ficha.showModal();
     history.replaceState(null, "", `#producto/${p.id}`);
   }
