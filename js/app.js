@@ -96,6 +96,7 @@
       s.seccion.hidden = s.enlace.hidden = n === 0;
       total += n;
     }
+    $("catalogo").classList.toggle("buscando", palabras.length > 0);
     $("vacio").hidden = total > 0;
     $("estado").textContent = palabras.length ? (total === 1 ? "1 producto" : `${total} productos`) : "";
   }

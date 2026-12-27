@@ -124,6 +124,18 @@ h1 { font-size: clamp(2.75rem, 6vw, 5.5rem); }
 .vacio { padding: 5rem var(--lado); }
 .vacio .boton { margin-top: 1.25rem; }
 
+/* Fondos 3D de Ramen y Snacks (js/fondos3d.js). Suaves detrás de los productos;
+   el espacio al final de la sección deja ver la escena completa. */
+.con-fondo { position: relative; isolation: isolate; padding-bottom: 72svh; }
+.fondo3d { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* top: -1px y no 0: con el mismo top que .filtros, Chrome corta el lienzo por abajo */
+.fondo3d canvas { position: sticky; top: -1px; display: block; width: 100%; height: calc(100vh + 1px); height: calc(100svh + 1px); opacity: 0; }
+.con-fondo .nombre, .con-fondo .unidad, .con-fondo .titulo p { background: rgb(253 234 231 / .86); box-shadow: 0 0 0 .3rem rgb(253 234 231 / .86); border-radius: 2px; }
+.con-fondo .titulo p { width: fit-content; }
+.con-fondo .nombre { position: relative; z-index: 1; }
+.buscando .con-fondo { padding-bottom: 0; }
+.buscando .fondo3d { display: none; }
+
 /* Envíos y pagos */
 .info { background: var(--melocoton); padding: clamp(3.5rem, 7vw, 6rem) var(--lado); }
 .info dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem 3.5rem; margin-top: 2.5rem; }
